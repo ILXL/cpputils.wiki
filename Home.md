@@ -35,21 +35,23 @@ If you don't expect your lab or project to need to back-port changes into cpputi
 From the root directory of your lab, you can run:
 
 ```
-git subtree add --prefix problem/cpputils https://github.com/ILXL/cpputils v2 --squash
+git subtree add --prefix problem/cpputils https://github.com/ILXL/cpputils master --squash
 ```
 
-This creates a copy of the cpputils repository as a single commit in your git history.
+This creates a copy of the cpputils repository's master branch as a single commit in your git history. If you want to update it, run:
+
+git subtree pull --prefix problem/cpputils https://github.com/ILXL/cpputils master --squash
 
 ### As a submodule:
 
 To use this as a submodule in another lab or project, run:
 
 ```
-git submodule add -b v1 https://github.com/ILXL/cpputils
+git submodule add -b v2 https://github.com/ILXL/cpputils
 ```
 
 This will create a .gitmodules file which you can add and commit, pointed at a particular
-branch (in this case v1).
+branch (in this case v2).
 
 Then make sure everyone who checks out the repo gets the submodule, for example adding this
 command to your project Makefile to check if image.h is available:
@@ -65,11 +67,11 @@ will have the same version of cpputils until it is explicitly updated.
 
 So, if you want to update the commit which cpputils is pointed at in an existing repo, you can pull
 from within the cpputils directory and then cd back out to add and commit the change. For example,
-this snippet pulls the latest from the v1 branch:
+this snippet pulls the latest from the v2 branch:
 
 ```
 cd cpputils
-git checkout v1 && git pull
+git checkout v2 && git pull
 cd ..
 git add cpputils/ && git commit -m "Updating cpputils"
 ```
