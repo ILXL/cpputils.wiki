@@ -8,14 +8,16 @@ Libraries for student C++ code.
 
 graphics/image.h can be used to create, view, load and save images.
 
+You can try using this library with [this CS50 lab](https://lab.cs50.io/ILXL-guides/intro-to-graphics).
+
 ### Usage
 
-[image.h](graphics/image.h) provides a ``Color`` class and an ``Image`` class. Images can
+[image.h](https://github.com/ILXL/cpputils/blob/master/graphics/image.h) provides a ``Color`` class and an ``Image`` class. Images can
 be loaded from file or created. Users may access and set per-pixel color data. Image can be modified
 by manipulating them at the pixel level, as well as by drawing lines, circles, rectangles and text.
 Images can be displayed and saved as bitmaps (an uncompressed format).
 
-[image_event.h](graphics/image_event.h) provides a ``MouseEvent`` and a ``MouseEventListener`` interface. Extend the ``MouseEventListener`` interface and implement ``OnMouseEvent``. To begin receiving mouse events, use  ``Image::AddMouseEventListener`` to register for mouse events, and enter the event loop with ``Image::ShowUntilClosed``. Note you will need to use ``Image::Flush`` (and ``cout::flush``) to ensure updates are noted after calling ``Image::ShowUntilClosed``.
+[image_event.h](https://github.com/ILXL/cpputils/blob/master/graphics/image_event.h) provides a ``MouseEvent`` and a ``MouseEventListener`` interface. Extend the ``MouseEventListener`` interface and implement ``OnMouseEvent``. To begin receiving mouse events, use  ``Image::AddMouseEventListener`` to register for mouse events, and enter the event loop with ``Image::ShowUntilClosed``. Note you will need to use ``Image::Flush`` (and ``cout::flush``) to ensure updates are noted after calling ``Image::ShowUntilClosed``.
 
 ### Development
 
