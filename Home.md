@@ -117,7 +117,7 @@ Compile (from the directory containing cpputils) with:
 
 A few more flags are needed in Mac.
 
-## For instructors
+### For instructors
 
 Instructors should call ``LoadWorld`` before student code and ``Finish`` after.
 
@@ -126,7 +126,7 @@ void LoadWorld(std::string filename);
 void Finish();
 ```
 
-### World files
+#### World files
 
 Same as Stanford 106A. Dimension must be the first line.
 
@@ -150,14 +150,13 @@ Karel: (3, 4) east
 Speed: 1.00
 ```
 
-### Unit testing
+#### Unit testing
 
 See ``src/test/karel_unittest.cc``
 
 Must get robot instance with enable animations set to false -- so unittest shouldn't run over code that does Setup -- must set up at the beginning of each test instead.
 
 TODO(katie)
-
 
 ## cpputils usage (for lab and project creators):
 
