@@ -30,7 +30,7 @@ CSV:
 |6||||||
 |7||||||
 |8|symbol|kn|ke|ks|kw|o|b|w|(x,y)|
-|9meaning|Karel facing north|Karel facing east|Karel facing south|Karel facing west|empty cell|cell with at least one beeper|wall between cells|cell coordinates|
+|9|meaning|Karel facing north|Karel facing east|Karel facing south|Karel facing west|empty cell|cell with at least one beeper|wall between cells|cell coordinates|
 
 ## Control animation rate
 
