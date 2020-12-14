@@ -79,6 +79,11 @@ int main() {
 }
 ```
 
+## Accessibility 
+
+Karel is an animated graphical program, so some a11y features are available to make it useful to more students: 
+See https://github.com/ILXL/cpputils/wiki/Karel-Accessibility
+
 ## Building
 
 Compile (from the directory containing cpputils) with:
@@ -96,9 +101,31 @@ void LoadWorld(std::string filename);
 void Finish();
 ```
 
+For example,
+
+```cpp 
+int main() {
+  // LoadWorld should always be the first Karel function called or the Robot instance will initialize with a default world.
+  LoadWorld("worlds/karel.w");
+
+  // Optional: Configure a11y here.
+  // EnableCSVOutput();
+
+  // Execute student code. Recommend that KarelProgram is in a file 
+  // program.h/program.cc which can be #included by unit tests for separate testing.
+  // Unit tests for Karel do not work on main().
+  KarelProgram();
+  Finish();
+}
+
 ### World files
 
-Same as Stanford 106A. Dimension must be the first line.
+Same as Stanford 106A. 
+* `Dimension` must be the first line, and is width x height. `Dimension` is required.
+* `Wall` specifies a single with the cell and the side of the cell that has that wall, i.e. `(3, 2) west` means there is a wall on the west side of cell x = 3, y = 2. You can have more than one wall in a cell, but each must be on its own row.
+* `Beeper` specifies one or more beepers with the cell and the beeper count, i.e. `(4, 2) 3` means three beepers at x = 4, y = 2.
+* `Speed` is a multiplier, speeds near 0 are extremely slow and speeds can be much greater than 1.
+* `Karel` specifies the starting position and orientation of Karel.
 
 `CollectNewspaperKarel.w`:
 
