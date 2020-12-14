@@ -39,7 +39,7 @@ bool FacingWest();
 bool NotFacingWest();
 ```
 
-``robot.h`` provides a Karel the Robot implementation in C++. This is functional programming: simply ``#include "cpputils/karel/karel.h"`` and call the Karel functions in the global namespace.
+This is functional programming: simply ``#include "cpputils/karel/karel.h"`` and call the Karel functions in the global namespace.
 
 ## Example program
 
@@ -97,7 +97,17 @@ A few more flags are needed in Mac.
 Instructors should call ``LoadWorld`` before student code and ``Finish`` after.
 
 ```cpp
+/**
+ * Loads a Karel world from a file.
+ * If this is not the first Karel function called a default world will be
+ * created instead and this will have no effect.
+ */
 void LoadWorld(std::string filename);
+
+/**
+ * Completes a Karel program. Continues to show the image but will not
+ * do any more actions.
+ */
 void Finish();
 ```
 
@@ -105,7 +115,8 @@ For example,
 
 ```cpp 
 int main() {
-  // LoadWorld should always be the first Karel function called or the Robot instance will initialize with a default world.
+  // LoadWorld should always be the first Karel function called or the Robot 
+  // instance will initialize with a default world.
   LoadWorld("worlds/karel.w");
 
   // Optional: Configure a11y here.
@@ -147,11 +158,50 @@ Beeper: (6, 3) 1
 Karel: (3, 4) east
 Speed: 1.00
 ```
+### How it works 
+
+``karel/src/robot.h`` provides a Karel the Robot implementation in C++. Functions in ``karel/karel.h`` are in the global namespace. Each function access the global instance of the ``Robot`` class and calls methods on it.
 
 ### Unit testing
 
-See ``src/test/karel_unittest.cc``
+Example: see ``karel/src/test/karel_unittest.cc``
 
-Must get robot instance with enable animations set to false -- so unittest shouldn't run over code that does Setup -- must set up at the beginning of each test instead.
+Before each unit test you must re-set the global instance of the ``Robot`` class as follows:
 
-TODO(katie)
+```cpp
+Robot& r = Robot::InitializeInstance("worlds/2x1.w", /* enable animations */ false,
+                                     /* force initialize */ true);
+```
+
+Disabling animations is helpful for headless testing and fast testing. You can use ``Robot::SaveWorldBmp`` to generate images from unit tests if needed.
+
+Unittest should not run over code that does world-loading setup or Finish(), i.e. should not run over code probably in ``main()`` (per above example).
+
+You can inspect the ``Robot``'s position, orientation, beeper state, error state, and the state of each cell using the ``Robot`` instance acquired from ``InitializeInstance``. For example,
+
+```cpp
+// Re-initialize state at the beginning of each unit test.
+Robot& r =
+      Robot::InitializeInstance("worlds/2x1.w", /* enable animations */ false,
+                                /* force initialize */ true);
+// World width and height.
+ASSERT_EQ(2, r.GetWorldWidth());
+ASSERT_EQ(1, r.GetWorldHeight());
+
+// Number of beepers in a cell. Note that indexes are based on Karel's 
+// world where (1, 1) is the bottom left.
+EXPECT_EQ(1, r.GetCell(2, 1).GetNumBeepers());
+
+// Karel's position, orientation and beepers.
+ASSERT_EQ(1, r.GetXPosition());
+ASSERT_EQ(1, r.GetYPosition());
+ASSERT_EQ(Orientation::kEast, r.GetOrientation());
+ASSERT_EQ(1, r.GetNumBeepersInBag());
+
+// Error state 
+EXPECT_EQ(RobotError::kNoError, r.GetError());
+```
+
+You can find error states in ``karel/src/error.h``, the ``Cell`` class in ``karel/src/cell.h``, and the orientation enum in ``karel/src/orientation.h``.
+
+All functions available for test are listed in ``karel/src/robot.h`` under the heading "Methods for tests".
