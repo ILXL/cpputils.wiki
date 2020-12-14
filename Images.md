@@ -30,16 +30,19 @@ the CImg.h header.
   * [Desaturate image](https://github.com/ilxl-ppr/desaturate-image)
   * [Mirror image](https://github.com/ilxl-ppr/mirror-image)
   * [Friendly robot](https://github.com/ilxl-ppr/robot-class)
+  * [Paint project milestone 2: flood fill](https://github.com/CSUF-CPSC121-2020F/starter_paint02)
 * Drawing shapes
   * [Hex color swatch generator](https://github.com/ilxl-ppr/hex_color_swatch_generator)
   * [Colorful bubbles](https://github.com/ilxl-ppr/colorful-bubbles)
   * [Sierpinski's Carpet](https://github.com/ilxl-ppr/sierpinskis-carpet)
   * [Breakout with Objects](https://github.com/ilxl-ppr/breakout-objects/)
+  * [Paint project milestone 1: pencil and brush](https://github.com/CSUF-CPSC121-2020F/starter_paint01)
 * Animation
   * [Progress bar](https://github.com/ilxl-ppr/progress-bar)
   * [Animated rainstorm](https://github.com/ilxl-ppr/raindrops)
 * Mouse events
   * [Bouncing bubbles](https://github.com/ilxl-ppr/bubble-bouncers)
-
+  * [Paint project milestone 4](https://github.com/CSUF-CPSC121-2020F/starter_paint04)
+  * [Paint project milestone 6](https://github.com/CSUF-CPSC121-2020F/starter_paint06)
 
 ### Writing unit tests for graphical programs 
