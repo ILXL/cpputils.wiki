@@ -18,9 +18,9 @@ Screenshot:
 
 ![Screenshot of Karel's world that will be used in demo csv](https://github.com/ILXL-guides/intro-to-karel/blob/master/resources/karel_3x3.png)
 
-CSV:
+CSV (with row numbers and column letters as one might expect in Excel or Google Docs):
 
-|||||||||||
+||A|B|C|D|E|F|G|H|I|
 |---|---|---|---|---|---|---|---|---|---|
 |1|o (1,3)||o (2,3)||b (3,3)|				
 |2|||||w|
