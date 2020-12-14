@@ -15,3 +15,31 @@ to the latest, run ``make update_cimg`` in graphics/.
 It would be possible to back image.cc with some other implementation, for example Skia or OpenGL.
 CImg was chosen because it is relatively light-weight, as all the implementation is contained within
 the CImg.h header.
+
+## Writing graphical assignments
+
+### Example graphical assignments from CPSC121-2020F:
+* Instructor code handles graphical component:
+  * [Graphical pizza order](https://github.com/ilxl-ppr/graphical-pizza-order)
+  * [Tic tac toe](https://github.com/ilxl-ppr/tic-tac-toe)
+  * [Among Us: Inheritance and Composition](https://github.com/ilxl-ppr/among_us_inheritance)
+  * [Clickable button inheritance](https://github.com/ilxl-ppr/clickable_button_inheritance)
+  * [Accessible buttons](https://github.com/ilxl-ppr/accessible-buttons)
+  * [Maze](https://github.com/ilxl-ppr/maze-files)
+* Pixel manipulation
+  * [Desaturate image](https://github.com/ilxl-ppr/desaturate-image)
+  * [Mirror image](https://github.com/ilxl-ppr/mirror-image)
+  * [Friendly robot](https://github.com/ilxl-ppr/robot-class)
+* Drawing shapes
+  * [Hex color swatch generator](https://github.com/ilxl-ppr/hex_color_swatch_generator)
+  * [Colorful bubbles](https://github.com/ilxl-ppr/colorful-bubbles)
+  * [Sierpinski's Carpet](https://github.com/ilxl-ppr/sierpinskis-carpet)
+  * [Breakout with Objects](https://github.com/ilxl-ppr/breakout-objects/)
+* Animation
+  * [Progress bar](https://github.com/ilxl-ppr/progress-bar)
+  * [Animated rainstorm](https://github.com/ilxl-ppr/raindrops)
+* Mouse events
+  * [Bouncing bubbles](https://github.com/ilxl-ppr/bubble-bouncers)
+
+
+### Writing unit tests for graphical programs 
