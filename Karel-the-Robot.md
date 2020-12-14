@@ -92,54 +92,25 @@ Compile (from the directory containing cpputils) with:
 
 A few more flags are needed in Mac.
 
-## For instructors
+## How it works
 
-Instructors should call ``LoadWorld`` before student code and ``Finish`` after.
+``karel/src/robot.h`` provides a Karel the Robot implementation in C++. Functions in ``karel/karel.h`` are in the global namespace. Each function access the global instance of the ``Robot`` class and calls methods on it.
 
-```cpp
-/**
- * Loads a Karel world from a file.
- * If this is not the first Karel function called a default world will be
- * created instead and this will have no effect.
- */
-void LoadWorld(std::string filename);
+The first time the ``Robot`` global instance is accessed it will be created. This may happen in the ``LoadWorld()`` function which loads from a file, but if that is not called first than a default empty 10x10 world will be loaded. After the world is loaded it cannot be re-loaded.
 
-/**
- * Completes a Karel program. Continues to show the image but will not
- * do any more actions.
- */
-void Finish();
-```
+You can read about all the available global functions in the documentation in ``karel/karel.h``.
 
-For example,
+## World files
 
-```cpp 
-int main() {
-  // LoadWorld should always be the first Karel function called or the Robot 
-  // instance will initialize with a default world.
-  LoadWorld("worlds/karel.w");
-
-  // Optional: Configure a11y here.
-  // EnableCSVOutput();
-
-  // Execute student code. Recommend that KarelProgram is in a file 
-  // program.h/program.cc which can be #included by unit tests for separate testing.
-  // Unit tests for Karel do not work on main().
-  KarelProgram();
-  Finish();
-}
-```
-
-### World files
-
-Same as Stanford 106A. 
+World files are the format used by Stanford 106A. Specifications:
+ 
 * `Dimension` must be the first line, and is width x height. `Dimension` is required.
 * `Wall` specifies a single with the cell and the side of the cell that has that wall, i.e. `(3, 2) west` means there is a wall on the west side of cell x = 3, y = 2. You can have more than one wall in a cell, but each must be on its own row.
 * `Beeper` specifies one or more beepers with the cell and the beeper count, i.e. `(4, 2) 3` means three beepers at x = 4, y = 2.
 * `Speed` is a multiplier, speeds near 0 are extremely slow and speeds can be much greater than 1.
 * `Karel` specifies the starting position and orientation of Karel.
 
-`CollectNewspaperKarel.w`:
+### For example, `CollectNewspaperKarel.w`:
 
 ```
 Dimension: (7, 5)
@@ -158,9 +129,60 @@ Beeper: (6, 3) 1
 Karel: (3, 4) east
 Speed: 1.00
 ```
-### How it works 
 
-``karel/src/robot.h`` provides a Karel the Robot implementation in C++. Functions in ``karel/karel.h`` are in the global namespace. Each function access the global instance of the ``Robot`` class and calls methods on it.
+## Autograded Assignments
+
+### Set-up
+
+Instructors should call ``LoadWorld`` before student code and ``Finish`` after.
+
+```cpp
+/**
+ * Loads a Karel world from a file.
+ * If this is not the first Karel function called a default world will be
+ * created instead and this will have no effect.
+ */
+void LoadWorld(std::string filename);
+
+/**
+ * Completes a Karel program. Continues to show the image but will not
+ * do any more actions.
+ */
+void Finish();
+```
+
+Student code should be in another header (or cc) file which can be included in unit tests so that tests don't run against main.cc.
+
+For example, main.cc:
+
+```cpp 
+#include "assignment.h"
+int main() {
+  // LoadWorld should always be the first Karel function called or the Robot 
+  // instance will initialize with a default world.
+  LoadWorld("worlds/karel.w");
+
+  // Optional: Configure a11y here.
+  // EnableCSVOutput();
+
+  // Execute student code. Recommend that KarelProgram is in a file 
+  // assignment.h/assignment.cc which can be #included by unit tests for separate testing.
+  // Unit tests for Karel do not work on main().
+  KarelProgram();
+  Finish();
+}
+```
+and assignment.h:
+```cpp 
+#include "cpputils/karel/karel.h"
+
+void KarelProgram() {
+  // Student code
+  TurnLeft();
+  Move();
+  PickBeeper();
+}
+```
 
 ### Unit testing
 
